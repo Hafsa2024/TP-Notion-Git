@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List | TP Notion + Git</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- En-tête -->
+    <header class="app-header">
+      <div class="header-icon">✅</div>
+      <h1>Ma To-Do List</h1>
+      <p class="subtitle">TP Notion + Git – ENSA-BM</p>
+    </header>
+
+    <!-- Formulaire d'ajout -->
+    <section class="add-task-section">
+      <div class="input-group">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="Ajouter une nouvelle tâche..."
+          maxlength="100"
+        />
+        <button id="addTaskBtn" class="btn btn-primary" onclick="addTask()">
+          + Ajouter
+        </button>
+      </div>
+      <p id="errorMsg" class="error-msg hidden">⚠️ Veuillez saisir une tâche.</p>
+    </section>
+
+    <!-- Filtres -->
+    <section class="filters-section">
+      <button class="filter-btn active" data-filter="all"     onclick="filterTasks(this)">Toutes</button>
+      <button class="filter-btn"        data-filter="active"  onclick="filterTasks(this)">En cours</button>
+      <button class="filter-btn"        data-filter="done"    onclick="filterTasks(this)">Terminées</button>
+    </section>
+
+    <!-- Compteurs -->
+    <div class="stats-bar">
+      <span id="totalCount">0 tâche(s)</span>
+      <span id="doneCount" class="done-count">0 terminée(s)</span>
+    </div>
+
+    <!-- Liste des tâches -->
+    <ul id="taskList" class="task-list"></ul>
+
+    <!-- État vide -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">📋</div>
+      <p>Aucune tâche pour l'instant.<br>Ajoutez-en une ci-dessus !</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
